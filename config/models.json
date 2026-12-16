@@ -28,6 +28,20 @@
           "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
         },
         {
+          "id": "qwen4-local",
+          "name": "Qwen4-35B-A3B MoE (local)",
+          "reasoning": true,
+          "compat": { "supportsReasoningEffort": true },
+          "thinkingLevelMap": { "off": "off", "minimal": null, "low": "low", "medium": null, "high": "high", "xhigh": "xhigh" },
+          "samplingParamsByThinkingLevel": {
+            "off": { "temperature": 0.7, "top_p": 0.8, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5 }
+          },
+          "input": ["text", "image"],
+          "contextWindow": 131072,
+          "maxTokens": 8192,
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+        },
+        {
           "id": "gemma-local",
           "name": "Gemma 4 26B-A4B (local)",
           "reasoning": true,

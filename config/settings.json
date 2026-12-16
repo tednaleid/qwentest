@@ -2,5 +2,5 @@
   "defaultProvider": "local-llm",
   "defaultModel": "qwen-moe-local",
   "defaultThinkingLevel": "medium",
-  "modelThinkingLevels": { "local-llm/inkling-local": "high" }
+  "modelThinkingLevels": { "local-llm/inkling-local": "high", "local-llm/qwen4-local": "high" }
 }

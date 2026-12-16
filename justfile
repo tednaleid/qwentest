@@ -1,7 +1,7 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
 # Model names accepted by serve, clean-cache and lpi
-models := "qwen-moe qwen-dense gemma inkling"
+models := "qwen-moe qwen-dense qwen4 gemma inkling"
 
 # llama.cpp checkout with Inkling 2 Mini support, kept outside Dropbox
 inkling_llama_dir := env("HOME") / ".cache/qwentest/llama.cpp-inkling"
@@ -23,7 +23,7 @@ install:
     ln -sf "{{justfile_directory()}}/bin/lpi" ~/.local/bin/lpi
     @echo "Installed ~/.local/bin/lpi"
 
-# Configure pi and start the server. model: qwen-moe|qwen-dense|gemma|inkling. profile: xl (64GB) | m (36GB).
+# Configure pi and start the server. model: qwen-moe|qwen-dense|qwen4|gemma|inkling. profile: xl (64GB) | m (36GB).
 serve model="qwen-moe" profile="xl":
     #!/usr/bin/env bash
     set -euo pipefail
@@ -43,6 +43,13 @@ serve model="qwen-moe" profile="xl":
         XL_QUANT="UD-Q6_K"; M_QUANT="UD-Q4_K_M"
         SAMPLING=(--temp 1.0 --top-p 0.95 --top-k 20)
         EXTRA=(--reasoning-effort medium)
+        ;;
+      qwen4)
+        XL_QUANT="UD-Q4_K_XL"; M_QUANT="UD-Q3_K_XL"
+        SAMPLING=(--temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0)
+        # The engram table (per_layer_token_embd) is read from disk on demand; MTP drafts 2 tokens per step
+        EXTRA=(--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU
+               --spec-type draft-mtp --spec-draft-n-max 2)
         ;;
       gemma)
         XL_QUANT="Q5_K_XL"; M_QUANT="Q4_K_M"
@@ -90,7 +97,7 @@ serve model="qwen-moe" profile="xl":
       "${SAMPLING[@]}" ${EXTRA[@]+"${EXTRA[@]}"} \
       --host 127.0.0.1 --port 8080
 
-# Build llama-server from the llama.cpp commit that adds Inkling 2 Mini, for Homebrew builds that predate it
+# Build llama-server at the llama.cpp commit that adds Inkling 2 Mini, which runs it over twice as fast as Homebrew 1.2.0
 build-llama-inkling:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -164,6 +171,7 @@ hf-repo model:
     case "{{model}}" in
       qwen-moe)   echo "unsloth/Qwen3.6-35B-A3B-GGUF" ;;
       qwen-dense) echo "unsloth/Qwen3.8-27B-GGUF" ;;
+      qwen4)      echo "unsloth/Qwen4-35B-A3B-GGUF" ;;
       gemma)      echo "unsloth/gemma-4-26B-A4B-it-GGUF" ;;
       inkling)    echo "ggml-org/Inkling-2-Mini-GGUF" ;;
       *)          echo "Unknown model: {{model}} (use one of: {{models}})" >&2; exit 1 ;;
