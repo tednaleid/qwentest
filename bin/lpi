@@ -50,7 +50,7 @@ Usage:
 Models: $("${JUST[@]}" models)
 
 With a model, lpi makes sure that model is being served, replacing a different one.
-Without a model, lpi uses the running server, or starts qwen-moe.
+Without a model, lpi uses the running server, or starts qwen4.
 The server keeps running after pi exits.
 
 Everything after the model name is passed to pi. A leading -- is dropped, so
@@ -83,7 +83,7 @@ if [ -n "$WANTED" ] && [ -n "$RUNNING" ] && [ "$RUNNING" != "$WANTED-local" ]; t
   RUNNING=""
 fi
 if [ -z "$RUNNING" ]; then
-  start_server "${WANTED:-qwen-moe}"
+  start_server "${WANTED:-qwen4}"
   RUNNING="$(served_model)"
 fi
 

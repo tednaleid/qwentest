@@ -24,7 +24,7 @@ install:
     @echo "Installed ~/.local/bin/lpi"
 
 # Configure pi and start the server. model: qwen-moe|qwen-dense|qwen4|gemma|inkling. profile: xl (64GB) | m (36GB).
-serve model="qwen-moe" profile="xl":
+serve model="qwen4" profile="xl":
     #!/usr/bin/env bash
     set -euo pipefail
 

@@ -6,7 +6,7 @@ Run one of five local models via `llama.cpp` and use it as the backing model for
 |---|---|---|
 | `qwen-moe` | [`unsloth/Qwen3.6-35B-A3B-GGUF`](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF) | MoE, 35B total / 3B active. Fast generalist. |
 | `qwen-dense` | [`unsloth/Qwen3.8-27B-GGUF`](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF) | Dense 27B. Slower per token, positioned by Qwen for agentic coding. |
-| `qwen4` | [`unsloth/Qwen4-35B-A3B-GGUF`](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) | MoE, 35B total / 3B active, plus a 20B n-gram embedding table and an MTP head. See below. |
+| `qwen4` | [`unsloth/Qwen4-35B-A3B-GGUF`](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) | MoE, 35B total / 3B active, plus a 20B n-gram embedding table and an MTP head. The default. See below. |
 | `gemma` | [`unsloth/gemma-4-26B-A4B-it-GGUF`](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF) | MoE, 26B total / 4B active. |
 | `inkling` | [`ggml-org/Inkling-2-Mini-GGUF`](https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF) | Looped MoE, 26B total / 3.4B active. Needs a source build of llama.cpp, see below. |
 
@@ -32,13 +32,13 @@ lpi inkling                      # from any directory: start the server if neede
 See [`lpi`](#lpi) for details. The server and pi can also be run separately:
 
 ```sh
-just serve qwen-moe              # 64GB Mac (default: profile=xl, 128K ctx)
+just serve                       # qwen4 on a 64GB Mac (default: model=qwen4, profile=xl, 128K ctx)
+# or
+just serve qwen-moe              # Qwen3.6-35B-A3B MoE
 # or
 just serve qwen-dense            # Qwen3.8-27B dense
 # or
 just serve qwen-dense m          # 32–36GB Mac (profile=m, smaller quant + 64K ctx)
-# or
-just serve qwen4                 # Qwen4-35B-A3B MoE
 # or
 just serve gemma                 # Gemma 4 26B-A4B MoE
 # or
@@ -57,7 +57,7 @@ just pi                          # launch the agent against the configured model
 `lpi` ("local pi") runs pi in the current directory against the local server, starting the server first when none is running.
 
 ```sh
-lpi                              # use the running server, or start qwen-moe
+lpi                              # use the running server, or start qwen4
 lpi inkling                      # make sure Inkling is the model being served
 lpi qwen-dense -p "explain x"    # arguments after the model name go to pi
 lpi stop                         # stop the server
