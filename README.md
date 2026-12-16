@@ -106,7 +106,7 @@ Qwen4's chat template accepts reasoning efforts `xhigh`, `high`, `low` and `off`
 
 ## Inkling 2 Mini
 
-Inkling 2 Mini support was merged into llama.cpp in [ggml-org/llama.cpp#32694](https://github.com/ggml-org/llama.cpp/pull/32694). Homebrew's llama.cpp 1.2.0 (build 13368) includes the merge and loads the model, but generates at ~9 tokens/sec and prefills at ~100 tokens/sec on the M1 Ultra, against ~22 and ~200 for a build of the merge commit. With `-lv 4`, its log shows `sched_reserve: graph: ... splits = 98` for Inkling, against `splits = 2` on the merge commit: part of the newer Inkling graph runs on the CPU under Metal. A source build of v1.2.0 behaves the same way, so the slowdown comes from llama.cpp rather than the Homebrew packaging.
+Inkling 2 Mini support was merged into llama.cpp in [ggml-org/llama.cpp#32694](https://github.com/ggml-org/llama.cpp/pull/32694). Homebrew's llama.cpp 1.2.0 (build 13368) includes the merge and loads the model, but generates at ~9 tokens/sec and prefills at ~100 tokens/sec on the M1 Ultra, against ~22 and ~200 for a build of the merge commit. With `-lv 4`, its log shows `sched_reserve: graph: ... splits = 98` for Inkling, against `splits = 2` on the merge commit: part of the newer Inkling graph runs on the CPU under Metal. A source build of v1.2.0 behaves the same way, so the slowdown comes from llama.cpp rather than the Homebrew packaging. [`docs/inkling-metal-regression.md`](docs/inkling-metal-regression.md) has the commit that caused it and why.
 
 `just build-llama-inkling` installs `cmake`, clones llama.cpp into `~/.cache/qwentest/llama.cpp-inkling` (outside this Dropbox-synced repo), checks out the merge commit, and builds `llama-server` with Metal. `just serve inkling` uses that binary; the other models use Homebrew's.
 
@@ -164,6 +164,7 @@ After `serve` runs, plain `pi` (no flags) uses whichever local model you last st
 - `config/models.json`: pi provider config exposing `qwen-moe-local`, `qwen-dense-local`, `qwen4-local`, `gemma-local`, `inkling-local` (each is the `serve` name plus `-local`)
 - `config/settings.json`: pi default provider/thinking level (merged into `~/.pi/agent/settings.json`)
 - `docs/spec/qwen3.6-local-setup.md`: the original April 2026 design and rationale
+- `docs/inkling-metal-regression.md`: why Inkling needs the pinned source build, and how to tell when it no longer does
 
 ## Notes
 
