@@ -5,7 +5,9 @@ This is why `just serve inkling` uses a source build of llama.cpp pinned to `29b
 ## Status
 
 - Found December 16, 2026, on llama.cpp 1.2.0 (build 13368, commit `7b923e60a`). Still present on master at `add4be32f`, December 16, 2026.
-- No upstream issue or PR covers it as of that date. We have not filed one; a draft is at the end of this file.
+- No standalone issue reports it, but the fix is open as [ggml-org/llama.cpp#32808](https://github.com/ggml-org/llama.cpp/pull/32808), "metal : support indexed bias in FLASH_ATTN_EXT (Inkling 2)". It adds the indexed bias to Metal's flash-attention kernels, so the op stays on the GPU. As of December 16, 2026 it is unreviewed, has merge conflicts with master, and was last updated December 10.
+- Testers in that PR's thread report the same slowdown on M3 Ultra, M4 Pro and M5 machines. On an M3 Ultra at b13146, applying the PR took Inkling from 11.2 to 34.1 tok/s generation and from 155 to 978 tok/s prefill, faster than builds from before the regression. A rebase of the PR onto b13065 is shared at https://github.com/ahirner/wrinkling/blob/757f2f0/patches/llama-cpp-pr32808-metal-indexed-bias-fa.patch (a third-party repo; read it before applying).
+- Watch #32808: once it merges and reaches a Homebrew release, the source build can go. The draft issue at the end of this file is probably unnecessary; if anything, the bisect result would fit better as a comment on #32808. Nothing has been posted.
 
 ## Symptom
 
